@@ -10,7 +10,7 @@ Un polygone, c'est une figure géométrique plane et fermée, délimitée par un
 
 ## Exemple de code
 
-Fiez vous à l'exemple de code disponible [ici](https://github.com/departement-info-cem/projet-prog/tree/main/code/ngCreateurDePolygones)
+Fiez vous à l'exemple de code disponible [ici](https://github.com/departement-info-cem/6P5-Projet-Dev/tree/main/code/ngCreateurDePolygones)
 
 Pour le mettre en marche, vous devrez :
 

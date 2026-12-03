@@ -41,7 +41,7 @@ Mis à jour en janvier 2025
 
 ## Exemple de code
 
-Vous pouvez regarder l'exemple de code **[paiement_stripe](https://github.com/departement-info-cem/projet-prog/tree/main/code/paiement_stripe)**.
+Vous pouvez regarder l'exemple de code **[paiement_stripe](https://github.com/departement-info-cem/6P5-Projet-Dev/tree/main/code/paiement_stripe)**.
 
 ## Compte Stripe
 - Nous allons créer un compte, mais nous ne finaliserons jamais la création du compte, ainsi nous n'aurons pas à entrer un numéro de compte bancaire.
@@ -276,4 +276,4 @@ Vous pouvez regarder les différentes cartes à utiliser **[documentation Stripe
 
 ## Exemple de code
 
-Vous pouvez regarder l'exemple de code **[paiement_stripe](https://github.com/departement-info-cem/projet-prog/tree/main/code/paiement_stripe)**.
+Vous pouvez regarder l'exemple de code **[paiement_stripe](https://github.com/departement-info-cem/6P5-Projet-Dev/tree/main/code/paiement_stripe)**.
