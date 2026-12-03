@@ -27,6 +27,7 @@ TODO : Faire des diagrammes des différents architectures proposées
 
 ## Git
 
+- Lisez la [charte d'utilisation](06-charte.md), imprimez-la et remettez-la signée par toute l'équipe à votre coach d'équipe.
 - Trois dépôts GitHub ont été créés pour votre équipe : `eqN-api`, `eqN-web` et `eqN-mobile`. Acceptez l'invitation reçue par courriel.
 - Assurez vous que tous les membres de l'équipe ont accès à tous les repos
 - Assurez vous que tous les coach techniques ainsi que votre coach d'équipe ont accès à tous les repos
