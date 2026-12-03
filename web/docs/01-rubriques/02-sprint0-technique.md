@@ -27,49 +27,34 @@ TODO : Faire des diagrammes des différents architectures proposées
 
 ## Git
 
-- Un Github a été créé par l'équipe d'enseignants. Demandez leur de vous y ajouter et de vous expliquer comment le rejoindre.
+- Trois dépôts GitHub ont été créés pour votre équipe : `eqN-api`, `eqN-web` et `eqN-mobile`. Acceptez l'invitation reçue par courriel.
 - Assurez vous que tous les membres de l'équipe ont accès à tous les repos
 - Assurez vous que tous les coach techniques ainsi que votre coach d'équipe ont accès à tous les repos
+- Chaque changement passe par une PR vers `main`, approuvée par un coéquipier. Il n'y a pas de branche `dev`.
+- Lisez [Déployer votre projet](04-deployer.md) : une PR fusionnée dans `main` est mise en ligne.
 
 ## Backend
 
-- Application .NET créée avec projets MVC, WebAPI, et Models.
-:::danger ⚠️ ‼️ ☢️
-Assurez vous de créer une seule application .NET avec tous projets (MVC, WebAPI, Models). **Ne faites pas 3 applications séparées**!!!
-:::
-- Application ajoutée dans le repo GitHub.
-  - **.gitignore créé** : Aucun fichier compilé dans le repo.
-:::danger ⚠️ ‼️ ☢️
-``` bash
-dotnet new gitignore
-```
-:::
-- Le repo doit avoir :
-  - Une branche pour le développement (dev par exemple)
-  - Une branche pour les releases (main par exemple)
-  - La base de données doit être en Postgresql
-- Authentification (login / register) à l'aide d'Identity fonctionnel en MVC et en WebAPI.
-- Swagger fonctionne les tokens d'authentification.
+Le dépôt `eqN-api` contient déjà une application .NET avec PostgreSQL, l'authentification (Identity et JWT) et Swagger.
+
+- L'API se lance sur le poste de chaque membre de l'équipe (voir le `README.md` du dépôt).
+- Dans Swagger, vous pouvez créer un compte, vous connecter et utiliser le token reçu.
 - Une action WebAPI ayant les spécifications suivantes :
   - `GET /api/TestController/monSuperTest`.
   - Prend en paramètre une chaîne de caractères.
   - Retourne la chaîne de caractères donnée en paramètre inversée en json : `{ "text": "dlroW olleH" }`.
   - Renvoie une erreur si la chaîne de caractères est vide
-- Projet déployé sur Azure avec CD/CI sur la branche de release du repo
+- L'API est en ligne, avec cette action.
 
-## Frontend (Angular et Flutter)
+## Frontend (web et mobile)
 
-- Applications créée
-- Applicationa ajoutée dans le repo GitHub.
-- `.gitignore` crééa : aucun fichier compilé dans le repo.
-- Les repos doivent avoir :
-  - Une branche pour le développement (dev par exemple)
-  - Une branche pour les releases (main par exemple)
-- Page de connection / création de compte
+Les dépôts `eqN-web` et `eqN-mobile` contiennent déjà une application qui appelle l'API.
+
+- Page de connexion / création de compte
 - Page où on voit un champ de saisie de texte et un bouton
-  - Route protégé à l'aide d'un guard. (Angular seulement)
-  - À l'appuie sur le bouton, on récupère le contenu du champ texte et on l'envoie à l'appel d'API créé à l'étape sur le backend.
+  - Accessible seulement si on est connecté. (Web seulement)
+  - À l'appui sur le bouton, on récupère le contenu du champ texte et on l'envoie à l'appel d'API créé à l'étape sur le backend.
   - On affiche le résultat de l'appel dans un champ texte.
-- Projet déployé sur Azure (ou Firebase) avec CD/CI sur la branche de release du repo. (Web seulement)
+- Le site est en ligne, et l'APK est dans l'onglet *Releases* du dépôt `eqN-mobile`.
 - Traductions Anglais / Français complétées
 - Gestion d'erreur multilingue
