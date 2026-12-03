@@ -49,7 +49,7 @@ plan, et fermée.
 
 ## Démonstration
 
-Code de la démonstration : [DemoNotification](https://github.com/departement-info-cem/projet-prog/tree/main/code/DemoNotifications)
+Code de la démonstration : [DemoNotification](https://github.com/departement-info-cem/6P5-Projet-Dev/tree/main/code/DemoNotifications)
 
 ## Documentation à lire
 
