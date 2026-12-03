@@ -14,7 +14,6 @@ const config = {
   url: "https://info.cegepmontpetit.ca/",
   baseUrl: `/${siteConfig.nomUrl}/`,
   onBrokenLinks: "throw",
-  onBrokenMarkdownLinks: "warn",
   favicon: "img/favicon.ico",
 
   organizationName: "departement-info-cem",
@@ -27,8 +26,27 @@ const config = {
     locales: ["fr"],
   },
 
+  stylesheets: [
+    {
+      href: 'https://fonts.googleapis.com',
+      rel: 'preconnect',
+    },
+    {
+      href: 'https://fonts.gstatic.com',
+      rel: 'preconnect',
+      crossorigin: 'anonymous',
+    },
+    {
+      href: 'https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400..700;1,400..700&display=swap',
+      rel: 'stylesheet',
+    },
+  ],
+
   markdown: {
     mermaid: true,
+    hooks: {
+      onBrokenMarkdownLinks: "warn",
+    },
   },
 
   themes: ["@docusaurus/theme-mermaid"],
@@ -47,6 +65,22 @@ const config = {
           customCss: [require.resolve("./src/css/custom.css")],
         },
       }),
+    ],
+  ],
+
+  plugins: [
+    '@docusaurus/plugin-ideal-image',
+    [
+      require.resolve("./plugins/docs-metadata"),
+      {
+        docsDir: "docs/01-rubriques",
+      },
+    ],
+    [
+      require.resolve("./plugins/quiz"),
+      {
+        // Par défaut, utilise le serveur de courtage public gratuit de PeerJS.
+      },
     ],
   ],
 
@@ -95,12 +129,17 @@ const config = {
                 label: "GitHub",
                 href: `https://github.com/departement-info-cem/${siteConfig.nomUrl}`,
               },
+              {
+                // Seul lien vers cette page, qui n'est ni dans le menu ni
+                // dans les barres latérales.
+                label: "Proposer une correction",
+                to: "/contribuer",
+              },
             ],
           },
         ],
-        copyright: `Copyright © ${new Date().getFullYear()}. ${
-          siteConfig.nom
-        }. CÉGEP Édouard-Montpetit.`,
+        copyright: `Copyright © ${new Date().getFullYear()}. ${siteConfig.nom
+          }. CÉGEP Édouard-Montpetit.`,
       },
       // Décommenter et remplir pour activer l'indexation des pages par le moteur de recherche local
       // algolia: {
@@ -113,7 +152,7 @@ const config = {
       prism: {
         theme: lightCodeTheme,
         darkTheme: darkCodeTheme,
-        additionalLanguages: ["csharp", "java", "dart"],
+        additionalLanguages: ["csharp", "java", "dart", "powershell"],
       },
       metadata: [
         {
