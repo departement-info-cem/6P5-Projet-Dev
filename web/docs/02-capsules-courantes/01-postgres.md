@@ -3,6 +3,10 @@ import TabItem from '@theme/TabItem';
 
 # Base de données Postgres
 
+:::info
+Le dépôt `eqN-api` utilise déjà Postgres et PostGIS, dans Docker. Vous n'avez donc pas à installer PostGIS ni à changer la connexion : voyez [Développer sur votre poste](../01-rubriques/03-developper.md).
+:::
+
 Ce n'est pas toujours facile de trouver un hébergement gratuit pour un serveur de BD SQL et pour le projet on a décidé d'utiliser une BD Postgres. En plus, ça vous permet d'apprendre quelque chose! Ça reste du SQL, donc ce que vous avez appris en cours fonctionne toujours, mais chaque technologie à ses propres fonctionnalités, subtilités et ses propres outils.
 
 
