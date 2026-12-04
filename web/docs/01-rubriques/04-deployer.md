@@ -21,12 +21,13 @@ Votre équipe a un numéro, par exemple `eq3`. Remplacez `eqN` par le vôtre.
 
 Votre site est en Flutter ? Le dépôt `eqN-flutter` remplace `eqN-web` et `eqN-mobile` : le site et l'application Android y partagent le même code.
 
-Deux outils sont réservés à votre équipe. Connectez-vous avec votre compte GitHub.
+Trois outils sont réservés à votre équipe. Connectez-vous avec votre compte GitHub.
 
 | Adresse | Pour |
 |---|---|
 | `https://eqN-logs.projets.cemti.ca` | lire les journaux de l'API et du site |
 | `https://eqN-bd.projets.cemti.ca` | voir le contenu de la base de données |
+| `https://eqN-fichiers.projets.cemti.ca` | voir les fichiers envoyés à l'API |
 
 Le `README.md` de chaque dépôt explique comment lancer le projet sur votre poste.
 
