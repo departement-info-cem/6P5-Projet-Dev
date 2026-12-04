@@ -4,7 +4,7 @@ Suivez les étapes dans l'ordre. La plupart des pannes se règlent à la premiè
 
 ## 1. Le dernier déploiement a-t-il réussi ?
 
-Dans l'onglet **Actions** du dépôt (`eqN-api` ou `eqN-web`), ouvrez le dernier workflow **Déployer**.
+Dans l'onglet **Actions** du dépôt (`eqN-api`, `eqN-web` ou `eqN-flutter`), ouvrez le dernier workflow **Déployer**.
 
 | Ce que vous voyez | Ce qu'il faut faire |
 |---|---|

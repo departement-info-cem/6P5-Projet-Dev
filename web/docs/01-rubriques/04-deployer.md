@@ -16,8 +16,10 @@ Votre équipe a un numéro, par exemple `eq3`. Remplacez `eqN` par le vôtre.
 | Dépôt | Contenu | En ligne |
 |---|---|---|
 | `eqN-api` | API ASP.NET Core | `https://eqN.projets.cemti.ca/api/swagger` |
-| `eqN-web` | site React ou Flutter | `https://eqN.projets.cemti.ca` |
+| `eqN-web` | site React | `https://eqN.projets.cemti.ca` |
 | `eqN-mobile` | application Flutter pour Android | APK dans l'onglet **Releases** du dépôt |
+
+Votre site est en Flutter ? Le dépôt `eqN-flutter` remplace `eqN-web` et `eqN-mobile` : le site et l'application Android y partagent le même code.
 
 Deux outils sont réservés à votre équipe. Connectez-vous avec votre compte GitHub.
 
