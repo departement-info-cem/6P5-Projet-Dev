@@ -1,0 +1,178 @@
+.calendrier {
+  --colonnes: 12rem repeat(5, minmax(0, 1fr));
+  display: grid;
+  gap: var(--cem-cadre);
+  margin-bottom: var(--ifm-leading);
+}
+
+.entete {
+  display: grid;
+  grid-template-columns: var(--colonnes);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.entete span {
+  padding-inline: 0.75rem;
+}
+
+.entete span::first-letter {
+  text-transform: uppercase;
+}
+
+.entete span:first-child {
+  grid-column: 2;
+}
+
+/* Une couleur par sprint, des plus froides aux plus chaudes à mesure que la
+   remise approche. */
+.sprint {
+  --couleur: var(--cem-bleu-marine);
+  --texte: #fff;
+  display: grid;
+  grid-template-columns: var(--colonnes);
+  grid-template-rows: 1fr auto;
+  border-radius: var(--ifm-global-radius);
+  overflow: hidden;
+  background-color: color-mix(in srgb, var(--couleur) 22%, var(--cem-fond-contenu));
+}
+
+.sprint:nth-of-type(6n + 2) {
+  --couleur: var(--cem-bleu-ciel);
+  --texte: var(--cem-noir);
+}
+
+.sprint:nth-of-type(6n + 3) {
+  --couleur: var(--cem-vert);
+  --texte: var(--cem-noir);
+}
+
+.sprint:nth-of-type(6n + 4) {
+  --couleur: var(--cem-jaune-or);
+  --texte: var(--cem-noir);
+}
+
+.sprint:nth-of-type(6n + 5) {
+  --couleur: var(--cem-orange);
+  --texte: var(--cem-noir);
+}
+
+.sprint:nth-of-type(6n + 6) {
+  --couleur: var(--cem-rouge);
+}
+
+.titre {
+  grid-row: 1 / span 2;
+  padding: 0.75rem 1rem;
+  background-color: var(--couleur);
+  color: var(--texte);
+}
+
+.titre h2 {
+  margin: 0;
+  color: inherit;
+  font-size: 1.5rem;
+}
+
+.titre p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.jour {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 4rem;
+  padding: 0.5rem;
+}
+
+.jour + .jour {
+  border-left: 1px solid color-mix(in srgb, var(--couleur) 40%, transparent);
+}
+
+.jour time {
+  align-self: flex-start;
+  padding-inline: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.jour time[aria-current] {
+  padding-inline: 0.625rem;
+  border-radius: var(--ifm-badge-border-radius);
+  background-color: var(--ifm-font-color-base);
+  color: var(--cem-fond-contenu);
+}
+
+/* Ce qui a lieu un jour précis tient dans sa case ; ce qui a lieu durant le
+   sprint s'étend du lundi au vendredi. */
+.carte {
+  padding: 0.375rem 0.625rem;
+  border-radius: 0.5rem;
+  background-color: var(--cem-fond-contenu);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  hyphens: auto;
+}
+
+.semaine {
+  grid-column: 2 / -1;
+  margin: 0 0.5rem 0.5rem;
+}
+
+.semaine ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 997px) {
+  .dates {
+    display: none;
+  }
+
+  /* Le jour est déjà dans l'en-tête et le mois suffit le lundi. */
+  .nomJour,
+  .jour + .jour .mois {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* Écrans étroits : ce qui a lieu durant la semaine, puis seulement les jours
+   où il se passe quelque chose. */
+@media (max-width: 996px) {
+  .sprint {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .entete,
+  .jour:not(:has(.carte)) {
+    display: none;
+  }
+
+  .titre .dates {
+    margin-top: 0.25rem;
+    font-weight: 600;
+  }
+
+  .semaine {
+    margin-top: 0.5rem;
+  }
+
+  .jour {
+    order: 1;
+    min-height: 0;
+  }
+
+  .jour + .jour {
+    border-left: none;
+  }
+}
