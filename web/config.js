@@ -1,6 +1,6 @@
 const config = {
-    nom: "Projet en programmation",
-    description: "Projet en programmation",
+    nom: "Projet en développement d'applications",
+    description: "Projet en développement d'applications",
     nomUrl: "6P5-Projet-Dev"
 }
 
