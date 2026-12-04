@@ -8,6 +8,8 @@ import CalendrierProjet, { Periode, Jour } from "@site/src/components/Calendrier
 
 # Projet en développement d'applications
 
+Bienvenue dans le dernier cours de la technique ! Le projet se fait en équipe de 4 ou 5. C'est un des derniers moments pour poser des questions à tes enseignants : profites-en !
+
 <CalendrierProjet premierLundi="2027-01-25">
 
 <Periode nom="Sprint 0" jours={2} titre="Préparation du projet">
@@ -42,7 +44,11 @@ import CalendrierProjet, { Periode, Jour } from "@site/src/components/Calendrier
 
 <Periode nom="Sprint 5" jours={6} titre="Fonctionnalités des entreprises">
 
-- Évaluations : [fonctionnalités](01-rubriques/08-evaluations/10-evaluation-fonctionnalites.md), [présentations](01-rubriques/08-evaluations/10-evaluation-presentation.md)
+<Jour nom="mardi">Évaluation des [présentations](01-rubriques/08-evaluations/10-evaluation-presentation.md), selon l'équipe</Jour>
+
+<Jour nom="dernier mercredi">Évaluation des [présentations](01-rubriques/08-evaluations/10-evaluation-presentation.md), selon l'équipe</Jour>
+
+- Évaluation : [fonctionnalités](01-rubriques/08-evaluations/10-evaluation-fonctionnalites.md)
 
 </Periode>
 

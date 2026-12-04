@@ -6,8 +6,8 @@
 }
 
 /* Titre de la page plus petit, pour que le calendrier tienne à l'écran. */
-header:has(+ .calendrier) h1 {
-  margin-bottom: 0.5rem;
+header:has(~ .calendrier) h1 {
+  --ifm-h1-vertical-rhythm-bottom: 0.4;
   font-size: 2rem;
 }
 
