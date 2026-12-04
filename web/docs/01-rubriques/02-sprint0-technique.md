@@ -28,7 +28,7 @@ TODO : Faire des diagrammes des différents architectures proposées
 ## Git
 
 - Lisez la [charte d'utilisation](06-charte.md), imprimez-la et remettez-la signée par toute l'équipe à votre coach d'équipe.
-- Trois dépôts GitHub ont été créés pour votre équipe : `eqN-api`, `eqN-web` et `eqN-mobile`. Acceptez l'invitation reçue par courriel.
+- Vos dépôts GitHub sont créés : `eqN-api`, `eqN-web` et `eqN-mobile`, ou `eqN-api` et `eqN-flutter` si votre site est en Flutter. Acceptez l'invitation reçue par courriel.
 - Assurez vous que tous les membres de l'équipe ont accès à tous les repos
 - Assurez vous que tous les coach techniques ainsi que votre coach d'équipe ont accès à tous les repos
 - Chaque changement passe par une PR vers `main`, approuvée par un coéquipier. Il n'y a pas de branche `dev`.
@@ -49,13 +49,13 @@ Le dépôt `eqN-api` contient déjà une application .NET avec PostgreSQL, l'aut
 
 ## Frontend (web et mobile)
 
-Les dépôts `eqN-web` et `eqN-mobile` contiennent déjà une application qui appelle l'API.
+Les dépôts `eqN-web` et `eqN-mobile`, ou `eqN-flutter`, contiennent déjà une application qui appelle l'API.
 
 - Page de connexion / création de compte
 - Page où on voit un champ de saisie de texte et un bouton
   - Accessible seulement si on est connecté. (Web seulement)
   - À l'appui sur le bouton, on récupère le contenu du champ texte et on l'envoie à l'appel d'API créé à l'étape sur le backend.
   - On affiche le résultat de l'appel dans un champ texte.
-- Le site est en ligne, et l'APK est dans l'onglet *Releases* du dépôt `eqN-mobile`.
+- Le site est en ligne, et l'APK est dans l'onglet *Releases* du dépôt `eqN-mobile` ou `eqN-flutter`.
 - Traductions Anglais / Français complétées
 - Gestion d'erreur multilingue
