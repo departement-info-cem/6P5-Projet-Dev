@@ -6,7 +6,7 @@ hide_table_of_contents: true
 
 import CalendrierProjet, { Periode, Jour } from "@site/src/components/CalendrierProjet";
 
-# Projet de fin d'études en programmation !
+# Projet en développement d'applications
 
 <CalendrierProjet premierLundi="2027-01-25">
 
