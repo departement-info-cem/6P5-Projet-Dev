@@ -12,9 +12,13 @@ import styles from "./CalendrierProjet.module.css";
 
 const JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi"];
 
-const PremierLundi = createContext("");
+/** Dates de la période affichée */
+const Dates = createContext<Date[]>([]);
 
-/** Calendrier du projet : une semaine par sprint. Seul premierLundi (AAAA-MM-JJ) change d'une année à l'autre. */
+/**
+ * Calendrier du projet. Les périodes se suivent à partir de premierLundi (AAAA-MM-JJ), la seule date à changer d'une
+ * année à l'autre.
+ */
 export default function CalendrierProjet({
   premierLundi,
   children,
@@ -22,97 +26,139 @@ export default function CalendrierProjet({
   premierLundi: string;
   children: ReactNode;
 }) {
+  let joursPasses = 0;
+
   return (
-    <PremierLundi.Provider value={premierLundi}>
-      <div className={styles.calendrier}>
-        <div className={styles.entete} aria-hidden="true">
-          {JOURS.map((nom) => (
-            <span key={nom}>{nom}</span>
-          ))}
-        </div>
-        {children}
+    <div className={styles.calendrier}>
+      <div className={styles.entete} aria-hidden="true">
+        {JOURS.map((nom) => (
+          <span key={nom}>{nom}</span>
+        ))}
       </div>
-    </PremierLundi.Provider>
+      {elements<{ jours: number }>(children).map((periode) => {
+        const dates = Array.from({ length: periode.props.jours }, () =>
+          jourDeClasse(premierLundi, joursPasses++)
+        );
+        return (
+          <Dates.Provider key={periode.key} value={dates}>
+            {periode}
+          </Dates.Provider>
+        );
+      })}
+    </div>
   );
 }
 
-/** Ce qui a lieu un jour précis d'un sprint. C'est Sprint qui le place dans la bonne case. */
+/**
+ * Ce qui a lieu un jour précis. C'est Periode qui le place dans la bonne case. Si la période dure plus d'une semaine,
+ * « dernier mercredi » désigne le deuxième mercredi.
+ */
 export function Jour({ children }: { nom: string; children: ReactNode }) {
   return <div className={styles.carte}>{children}</div>;
 }
 
-/** Semaine d'un sprint. Tout ce qui n'est pas dans un Jour s'étend sur la semaine entière. */
-export function Sprint({
-  numero,
+/** Sprint, ou autre suite de jours de classe. Ce qui n'est pas dans un Jour concerne la période entière. */
+export function Periode({
+  nom,
   titre,
   children,
 }: {
-  numero: number;
-  titre: string;
+  nom: string;
+  jours: number;
+  titre?: string;
   children?: ReactNode;
 }) {
-  const premierLundi = useContext(PremierLundi);
+  const dates = useContext(Dates);
   // Connu seulement dans le navigateur : la page est générée d'avance
   const [aujourdhui, setAujourdhui] = useState("");
   useEffect(() => setAujourdhui(dateIso(new Date())), []);
 
-  const elements = Children.toArray(children).filter(
-    (element): element is ReactElement<{ nom?: string }> =>
-      isValidElement(element)
-  );
-  const jours = elements.filter((element) => element.type === Jour);
-  const semaine = elements.filter((element) => element.type !== Jour);
+  const contenu = elements<{ nom?: string }>(children);
+  const jours = contenu.filter((element) => element.type === Jour);
+  const periodeEntiere = contenu.filter((element) => element.type !== Jour);
 
-  const inconnu = jours.find((jour) => !JOURS.includes(jour.props.nom));
-  if (inconnu) {
-    throw new Error(`Sprint ${numero} : jour inconnu « ${inconnu.props.nom} »`);
+  const cases = dates.map((date, index) => {
+    const nomJour = JOURS[date.getDay() - 1];
+    const cle = index < JOURS.length ? nomJour : `dernier ${nomJour}`;
+    return {
+      date,
+      nomJour,
+      evenements: jours.filter((jour) => jour.props.nom === cle),
+    };
+  });
+  if (cases.flatMap((jour) => jour.evenements).length < jours.length) {
+    throw new Error(`${nom} : un Jour n'est pas dans cette période`);
   }
 
-  const dates = JOURS.map((_, index) => {
-    // L'heure évite que la date soit lue en UTC, donc la veille ici
-    const date = new Date(`${premierLundi}T00:00`);
-    date.setDate(date.getDate() + numero * 7 + index);
-    return date;
-  });
+  // La fin de semaine coupe la période en plusieurs rangées du calendrier
+  const rangees: (typeof cases)[] = [];
+  for (const jour of cases) {
+    if (rangees.length === 0 || jour.nomJour === "lundi") rangees.push([]);
+    rangees[rangees.length - 1].push(jour);
+  }
 
   return (
-    <section className={styles.sprint}>
-      <header className={styles.titre}>
-        <h2>Sprint {numero}</h2>
-        <p>{titre}</p>
-        <p className={styles.dates}>
-          Semaine du {quantieme(dates[0])} {mois(dates[0])}
-        </p>
-      </header>
-      {JOURS.map((nom, index) => {
-        const iso = dateIso(dates[index]);
-        return (
-          <div key={nom} className={styles.jour}>
-            <time
-              dateTime={iso}
-              aria-current={iso === aujourdhui ? "date" : undefined}
-            >
-              <span className={styles.nomJour}>{nom} </span>
-              {quantieme(dates[index])}
-              <span className={styles.mois}> {mois(dates[index])}</span>
-            </time>
-            {jours.filter((jour) => jour.props.nom === nom)}
-          </div>
-        );
-      })}
-      {semaine.length > 0 && (
-        <div className={`${styles.carte} ${styles.semaine}`}>{semaine}</div>
-      )}
+    <section className={styles.periode}>
+      {rangees.map((rangee, index) => (
+        <div
+          key={index}
+          className={styles.rangee}
+          style={{ gridColumn: `span ${rangee.length}` }}
+        >
+          {index === 0 ? (
+            <header className={styles.titre}>
+              <h2>{nom}</h2>
+              {titre && <p>{titre}</p>}
+              <p className={styles.dates}>
+                {jourEtMois(dates[0])} au {jourEtMois(dates[dates.length - 1])}
+              </p>
+            </header>
+          ) : (
+            <div className={`${styles.titre} ${styles.suite}`} aria-hidden="true">
+              {nom} (suite)
+            </div>
+          )}
+          {rangee.map(({ date, nomJour, evenements }) => (
+            <div key={nomJour} className={styles.jour}>
+              <time
+                dateTime={dateIso(date)}
+                aria-current={dateIso(date) === aujourdhui ? "date" : undefined}
+              >
+                <span className={styles.nomJour}>{nomJour} </span>
+                {jourEtMois(date)}
+              </time>
+              {evenements}
+            </div>
+          ))}
+          {index === 0 && periodeEntiere.length > 0 && (
+            <div className={`${styles.carte} ${styles.periodeEntiere}`}>
+              {periodeEntiere}
+            </div>
+          )}
+        </div>
+      ))}
     </section>
   );
 }
 
-function quantieme(date: Date): string {
-  return date.getDate() === 1 ? "1er" : String(date.getDate());
+/** Éléments contenus dans du MDX, sans les retours à la ligne qui les séparent */
+function elements<Props>(children: ReactNode): ReactElement<Props>[] {
+  return Children.toArray(children).filter(
+    (element): element is ReactElement<Props> => isValidElement(element)
+  );
 }
 
-function mois(date: Date): string {
-  return date.toLocaleDateString("fr-CA", { month: "long" });
+/** Date du n-ième jour de classe (à partir de 0), sans compter les fins de semaine */
+function jourDeClasse(premierLundi: string, n: number): Date {
+  // L'heure évite que la date soit lue en UTC, donc la veille ici
+  const date = new Date(`${premierLundi}T00:00`);
+  date.setDate(date.getDate() + Math.floor(n / 5) * 7 + (n % 5));
+  return date;
+}
+
+function jourEtMois(date: Date): string {
+  const jour = date.getDate() === 1 ? "1er" : date.getDate();
+  return `${jour} ${date.toLocaleDateString("fr-CA", { month: "long" })}`;
 }
 
 /** Date locale au format AAAA-MM-JJ (toISOString donnerait la date UTC, déjà celle du lendemain en soirée) */
