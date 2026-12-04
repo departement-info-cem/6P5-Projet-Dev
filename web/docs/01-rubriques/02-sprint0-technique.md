@@ -38,7 +38,7 @@ TODO : Faire des diagrammes des différents architectures proposées
 
 Le dépôt `eqN-api` contient déjà une application .NET avec PostgreSQL, l'authentification (Identity et JWT) et Swagger.
 
-- L'API se lance sur le poste de chaque membre de l'équipe (voir le `README.md` du dépôt).
+- L'API se lance sur le poste de chaque membre de l'équipe (voir [Développer sur votre poste](03-developper.md)).
 - Dans Swagger, vous pouvez créer un compte, vous connecter et utiliser le token reçu.
 - Une action WebAPI ayant les spécifications suivantes :
   - `GET /api/TestController/monSuperTest`.
