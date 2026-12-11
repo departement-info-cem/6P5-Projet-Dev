@@ -17,7 +17,7 @@ Deux choses ne doivent jamais arriver :
 1. **Arrêter de travailler parce que vous n'avez plus de tokens.** Un budget épuisé n'excuse pas une tâche non livrée. Voyez [Quand vous n'avez plus de tokens](03-budget.md#plus-de-tokens).
 2. **Regarder votre téléphone pendant que l'agent travaille.** Ce temps sert à avancer autre chose. Voyez [Quoi faire pendant que l'agent travaille](02-cycle-consigne.md#attente).
 
-Gardez en tête que le projet final est une simulation d'un environnement de travail. Qu'est-ce que votre superviseur dirait s'il vous voyait *doomscroller* sur votre téléphone pendant les heures de travail?
+Gardez en tête que le projet final est une simulation d'un environnement de travail. Qu'est-ce que votre superviseur dirait s'il vous voyait *doomscroller* sur votre téléphone pendant les heures de travail ?
 
 ## L'agent suit les mêmes règles que vous
 
