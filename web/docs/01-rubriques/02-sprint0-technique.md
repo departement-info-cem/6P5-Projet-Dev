@@ -34,10 +34,6 @@ TODO : Faire des diagrammes des différents architectures proposées
 - Chaque changement passe par une PR vers `main`, approuvée par un coéquipier. Il n'y a pas de branche `dev`.
 - Lisez [Déployer votre projet](04-deployer.md) : une PR fusionnée dans `main` est mise en ligne.
 
-## Agent de programmation
-
-- Lisez [Développer avec un agent](07-developpement-agentique/01-principes.md), puis configurez votre outil en suivant [Configurer votre outil](07-developpement-agentique/04-configurer.md).
-
 ## Backend
 
 Le dépôt `eqN-api` contient déjà une application .NET avec PostgreSQL, l'authentification (Identity et JWT) et Swagger.
